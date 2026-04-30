@@ -32,6 +32,12 @@ ArtifactsBench is open-sourced, including the benchmark with **1,825 diverse tas
 
 ## 🚀 Latest Updates & Release Notes
 
+- 2025.10.27 | MiniMax-M2 — ArtifactsBench: 66.8 (DeepSeek‑V3.2: 55.8). 🎉🎉🎉 A compact MoE model (230B total parameters with 10B active) built for elite performance in coding and agentic tasks. Link: [MiniMax-M2 on Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-M2); GitHub: [MiniMax-M2](https://github.com/MiniMax-AI/MiniMax-M2). Scores per the report in the linked page.
+- 2025.10.27 | JanusCoder (paper) — Releases JanusCode‑800K 🎉🎉🎉, a large-scale multimodal code corpus establishing a visual‑programmatic interface for code intelligence; reported improvements on ArtifactsBench: +3.0🎉 for Qwen3‑8B and +1.3🎉 for Qwen3‑14B, further expanding research on code visualization. Link: [arXiv:2510.23538](https://arxiv.org/abs/2510.23538).
+- 2025.10.23 | ReLook (paper) — Vision‑grounded RL for agentic web coding: MLLM visual critic, zero‑reward for invalid renders, Forced Optimization, critic‑free inference; outperforms strong baselines. 🎉🎉🎉 Link: [arXiv:2510.11498](https://arxiv.org/abs/2510.11498).
+- 2025.10.08 | Ling‑1T (1T) — ArtifactsBench: 59.31 (DeepSeek‑V3.1‑Terminus: 43.29). 🎉🎉🎉 Link: [Ling-1T model card](https://huggingface.co/inclusionAI/Ling-1T); Technical report: *"Every Activation Boosted: Scaling General Reasoner to 1 Trillion Open Language Foundation"* ([arXiv:2510.22115](https://arxiv.org/abs/2510.22115)). Scores per the report in the linked page.
+- 2025.06.27 | Tencent Hunyuan-A13B — ArtifactsBench: 42.95. 🎉 An efficient MoE model with 13B active parameters (80B total) demonstrating strong performance in generating interactive visual artifacts while maintaining excellent resource efficiency. Link: [Hunyuan-A13B-Instruct](https://huggingface.co/tencent/Hunyuan-A13B-Instruct); Technical Report: [Hunyuan-A13B Technical Report](https://github.com/Tencent-Hunyuan/Hunyuan-A13B/blob/main/report/Hunyuan_A13B_Technical_Report.pdf).
+
 ### **Version 1.2 - August 9, 2025** 🔥🔥🔥
 
 #### **Breakthrough Performance Updates:**
@@ -105,7 +111,7 @@ All intermediate model results, judge model inference results, and reasoning cha
 ## Core Features
 
 -   **A Diverse and Hierarchical Benchmark Suite:** ArtifactsBench comprises a rich set of tasks derived from real-world applications, including component-based web development, SVG-based data visualization, and interactive mini-games. Tasks are stratified by complexity (simple, medium, hard) to robustly measure model capabilities across a meaningful difficulty gradient.
--   **A Novel Multimodal and Automated Evaluation Pipeline:** We propose a new evaluation strategy that synergizes automated interaction with Multimodal Large Language Model (MLLM)-based assessment. Our framework programmatically interacts with the generated artifacts (e.g., clicking buttons, dispatching events) and captures visual states (e.g., screenshots, GIFs). An MLLM-as-Judge then evaluates these visual and textual traces against fine-grained, per-task criteria.
+-   **A Novel Multimodal and Automated Evaluation Pipeline:** We propose a new evaluation strategy that synergizes automated interaction with Multimodal Large Language Model (MLLM)-based assessment. Our framework renders each artifact and captures its behavior via temporal (three-step) screenshots. This visual evidence, alongside the source code, is then assessed by a Multimodal LLM (MLLM)-as-Judge guided by a fine-grained, per-task checklist to ensure holistic and reproducible scoring.
 -   **In-depth Analysis and Gold-Standard Validation:** We conducted a large-scale evaluation of over 30 prominent LLMs. Our automated evaluation achieves a striking **94.4% ranking consistency with WebDev Arena**, the gold-standard for human preference, validating our approach as a highly reliable proxy for human-perceived quality.
 
 ## Benchmark Comparison
@@ -164,9 +170,12 @@ pip install tqdm
 You can use your own model to perform inference based on the "question" field in the `dataset/artifacts_bench.json` file, and save the results in the "answer" field.
 ```JSON
 {
-    "index": "unique identifier in the dataset that corresponds one-to-one with 'question'",
-    "question": "each 'question' in ArtifactsBench",
-    "answer": "The answer inferred by your model based on the 'question'"
+  "index": "Unique identifier in the dataset that corresponds one-to-one with 'question'.",
+  "question": "Each 'question' in ArtifactsBench.",
+  "answer": "The answer inferred by your model based on the 'question'.",
+  "checklist": "Array of evaluation criteria used by the MLLM judge (do not modify). Each item is an atomic check the judge will verify.",
+  "class": "Category/type label for the sample",
+  "difficulty": "Difficulty level of the sample, e.g., 'easy' | 'medium' | 'hard' (or a numeric scale)."
 }
 ```
 
@@ -327,14 +336,11 @@ The following were the original results on ArtifactsBench, scored by the `Gemini
 If you find our project helpful, please cite:
 
 ```bibtex
-@misc{zhang2025artifactsbenchbridgingvisualinteractivegap,
-      title={ArtifactsBench: Bridging the Visual-Interactive Gap in LLM Code Generation Evaluation}, 
-      author={Chenchen Zhang and Yuhang Li and Can Xu and Jiaheng Liu and Ao Liu and Shihui Hu and Dengpeng Wu and Guanhua Huang and Kejiao Li and Qi Yi and Ruibin Xiong and Haotian Zhu and Yuanxing Zhang and Yuhao Jiang and Yue Zhang and Zenan Xu and Bohui Zhai and Guoxiang He and Hebin Li and Jie Zhao and Le Zhang and Lingyun Tan and Pengyu Guo and Xianshu Pang and Yang Ruan and Zhifeng Zhang and Zhonghu Wang and Ziyan Xu and Zuopu Yin and Wiggin Zhou and Chayse Zhou and Fengzong Lian},
-      year={2025},
-      eprint={2507.04952},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2507.04952}, 
+@article{zhang2025artifactsbench,
+  title={ArtifactsBench: Bridging the Visual-Interactive Gap in LLM Code Generation Evaluation},
+  author={Zhang, Chenchen and Li, Yuhang and Xu, Can and Liu, Jiaheng and Liu, Ao and Hu, Shihui and Wu, Dengpeng and Huang, Guanhua and Li, Kejiao and Yi, Qi and others},
+  journal={arXiv preprint arXiv:2507.04952},
+  year={2025}
 }
 ```
 
@@ -362,7 +368,13 @@ If you find our project helpful, please cite:
 *   Yue Zhang, Tencent
 *   Zenan Xu, Tencent
 
-**Contributors | Data and Front-End Technical Support (Alphabet Order)** 
+**Corresponding Authors** 
+*   Wiggin Zhou, Tencent
+*   Chayse Zhou, Tencent
+*   Fengzong Lian, Tencent
+*   `{wigginzhou,chaysezhou,faxonlian}@tencent.com`
+
+**Acknowledgements | Data and Front-End Technical Support (Alphabet Order)** 
 *   Bohui Zhai, Tencent
 *   Guoxiang He, Tencent
 *   Hebin Li, Tencent
@@ -377,11 +389,7 @@ If you find our project helpful, please cite:
 *   Ziyan Xu, Tencent
 *   Zuopu Yin, Tencent
 
-**Corresponding Authors** 
-*   Wiggin Zhou, Tencent
-*   Chayse Zhou, Tencent
-*   Fengzong Lian, Tencent
-*   `{wigginzhou,chaysezhou,faxonlian}@tencent.com`
+
 
 If you encounter any issues during testing, please contact adamwzhang@tencent.com.
 
@@ -403,6 +411,4 @@ For researchers interested in:
 ## License
 
 This repository is licensed under the terms of the [LICENSE](LICENSE) file.
-
-
 
